@@ -1,0 +1,1 @@
+<img src="{{ asset('storage/images/logo.jpg') }}" alt="WMB-WISE" {{ $attributes->merge(['class' => 'h-9 w-auto rounded-full object-cover']) }}>
