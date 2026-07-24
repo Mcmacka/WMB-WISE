@@ -20,59 +20,60 @@
         <!-- Staili za ziada kutoka kwenye kurasa husika -->
         @stack('styles')
     </head>
-    <body class="font-sans antialiased bg-gray-100 flex flex-col min-h-screen" x-data="{ mobileMenuOpen: false }">
+    <body class="font-sans antialiased bg-[#0B253A] text-white flex flex-col min-h-screen" x-data="{ mobileMenuOpen: false }">
         
-        <div class="min-h-screen bg-gray-100 flex flex-col flex-grow">
+        <div class="min-h-screen bg-[#0B253A] flex flex-col flex-grow">
             
             {{-- Navigation ya kawaida au uliyoiweka --}}
             @include('layouts.navigation')
 
-           <!-- Mobile Sidebar / Drawer (Inafunguka skrini ikiwa ndogo) -->
-<div x-show="mobileMenuOpen" 
-     x-transition:enter="transition ease-out duration-300"
-     x-transition:enter-start="-translate-x-full"
-     x-transition:enter-end="translate-x-0"
-     x-transition:leave="transition ease-in duration-200"
-     x-transition:leave-start="translate-x-0"
-     x-transition:leave-end="-translate-x-full"
-     class="fixed inset-y-0 left-0 z-50 w-72 bg-slate-900 text-white p-6 shadow-2xl md:hidden flex flex-col justify-between"
-     style="display: none;">
-     
-    <div>
-        <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
-            <span class="font-bold text-lg">{{ config('app.name') }}</span>
-            <button @click="mobileMenuOpen = false" class="text-slate-400 hover:text-white focus:outline-none">
-                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
-        </div>
-        <nav class="flex flex-col gap-4 font-mono text-sm tracking-wider">
-            <a href="{{ route('home') }}" @click="mobileMenuOpen = false" class="hover:text-blue-400 transition py-2 border-b border-white/5">Home</a>
-            <a href="{{ route('home') }}#services" @click="mobileMenuOpen = false" class="hover:text-blue-400 transition py-2 border-b border-white/5">Our Services</a>
-            <a href="{{ route('home') }}#featured-projects" @click="mobileMenuOpen = false" class="hover:text-blue-400 transition py-2 border-b border-white/5">Featured Projects</a>
-            <a href="{{ route('home') }}#testimonials" @click="mobileMenuOpen = false" class="hover:text-blue-400 transition py-2 border-b border-white/5">Testimonials</a>
-            <a href="{{ route('contact.create') }}" @click="mobileMenuOpen = false" class="hover:text-blue-400 transition py-2 border-b border-white/5">Contact</a>
-        </nav>
-    </div>
-    
-    <div class="font-mono text-xs text-slate-400 pt-6 border-t border-white/10">
-        <p>Discipline: Civil / Structural</p>
-        <p class="mt-1">Tanzania Region</p>
-    </div>
-</div>
+            <!-- Mobile Sidebar / Drawer (Inafunguka skrini ikiwa ndogo) -->
+            <div x-show="mobileMenuOpen" 
+                 x-transition:enter="transition ease-out duration-300"
+                 x-transition:enter-start="-translate-x-full"
+                 x-transition:enter-end="translate-x-0"
+                 x-transition:leave="transition ease-in duration-200"
+                 x-transition:leave-start="translate-x-0"
+                 x-transition:leave-end="-translate-x-full"
+                 class="fixed inset-y-0 left-0 z-50 w-72 bg-slate-900 text-white p-6 shadow-2xl md:hidden flex flex-col justify-between"
+                 style="display: none;">
+                 
+                <div>
+                    <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+                        <span class="font-bold text-lg">{{ config('app.name') }}</span>
+                        <button @click="mobileMenuOpen = false" class="text-slate-400 hover:text-white focus:outline-none">
+                            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+                    <nav class="flex flex-col gap-4 font-mono text-sm tracking-wider">
+                        <a href="{{ route('home') }}" @click="mobileMenuOpen = false" class="hover:text-blue-400 transition py-2 border-b border-white/5">Home</a>
+                        <a href="{{ route('home') }}#services" @click="mobileMenuOpen = false" class="hover:text-blue-400 transition py-2 border-b border-white/5">Our Services</a>
+                        <a href="{{ route('home') }}#featured-projects" @click="mobileMenuOpen = false" class="hover:text-blue-400 transition py-2 border-b border-white/5">Featured Projects</a>
+                        <a href="{{ route('home') }}#testimonials" @click="mobileMenuOpen = false" class="hover:text-blue-400 transition py-2 border-b border-white/5">Testimonials</a>
+                        <a href="{{ route('contact.create') }}" @click="mobileMenuOpen = false" class="hover:text-blue-400 transition py-2 border-b border-white/5">Contact</a>
+                    </nav>
+                </div>
+                
+                <div class="font-mono text-xs text-slate-400 pt-6 border-t border-white/10">
+                    <p>Discipline: Civil / Structural</p>
+                    <p class="mt-1">Tanzania Region</p>
+                </div>
+            </div>
+
             <!-- Kivuli nyuma ya sidebar ikiwa wazi -->
             <div x-show="mobileMenuOpen" @click="mobileMenuOpen = false" class="fixed inset-0 bg-black/50 z-40 md:hidden" style="display: none;"></div>
 
             <!-- Page Heading -->
             @isset($header)
-                <header class="bg-white shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+                <header class="bg-[#123A5C] border-b border-white/10 shadow">
+                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8 text-white">
                         {{ $header }}
                     </div>
                 </header>
             @endisset
 
             <!-- Page Content -->
-            <main class="flex-grow">
+            <main class="flex-grow bg-[#123A5C] text-white">
                 {{ $slot }}
             </main>
         </div>
@@ -85,7 +86,7 @@
                     <!-- Company Info -->
                     <div>
                         <h3 class="font-display text-lg font-semibold text-white flex items-center gap-2">
-                            <span class="h-2.5 w-2.5 bg-signal inline-block"></span>
+                            <span class="h-2.5 w-2.5 bg-orange-500 inline-block"></span>
                             {{ config('app.name') }}
                         </h3>
                         <p class="mt-4 text-sm leading-relaxed text-slate-400">

@@ -1,5 +1,5 @@
 <x-app-layout>
-
+    @push('styles')
     <style>
         .blueprint-grid {
             position: relative;
@@ -10,12 +10,12 @@
             background-size: 40px 40px;
         }
         .blueprint-grid .bg-overlay {
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-            background: rgba(18, 58, 92, 0.70);
-            backdrop-filter: blur(2px);
-        }
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    /* Imerekebishwa kutoka dhahabu kwenda bluu ya giza yenye uwazi */
+    backdrop-filter: blur(5px);
+}
         .blueprint-grid .hero-bg-image {
             position: absolute;
             inset: 0;
@@ -51,60 +51,8 @@
             opacity: 1;
             transform: translateY(0);
         }
-
-        html.dark {
-            background-color: #0f172a;
-        }
-        html.dark .bg-white {
-            background-color: #1e293b !important;
-        }
-        html.dark .text-slate-900 {
-            color: #f1f5f9 !important;
-        }
-        html.dark .text-slate-600 {
-            color: #94a3b8 !important;
-        }
-        html.dark .border-slate-200 {
-            border-color: #334155 !important;
-        }
-        html.dark #testimonials .text-slate-900 {
-            color: #e2e8f0 !important;
-        }
-        html.dark #testimonials .text-slate-500 {
-            color: #94a3b8 !important;
-        }
-        html.dark #testimonials .bg-slate-300 {
-            background-color: #475569 !important;
-        }
-
-        .dark-toggle {
-            position: fixed;
-            bottom: 1.5rem;
-            right: 1.5rem;
-            z-index: 999;
-            background: rgba(255,255,255,0.15);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 9999px;
-            padding: 0.6rem 1rem;
-            color: white;
-            font-size: 0.875rem;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
-        }
-        .dark-toggle:hover {
-            background: rgba(255,255,255,0.25);
-            transform: scale(1.04);
-        }
-        html.dark .dark-toggle {
-            background: rgba(0,0,0,0.6);
-            border-color: rgba(255,255,255,0.1);
-        }
     </style>
+    @endpush
 
     {{-- STRUCTURED DATA --}}
     <script type="application/ld+json">
@@ -123,9 +71,9 @@
     {{-- HERO --}}
     @php
         $heroImages = [
-            asset('images/hero/engineering-1.jpg'),
-            asset('images/hero/engineering-2.jpg'),
-            asset('images/hero/engineering-3.jpg'),
+            asset('storage/images/hero/engineering-1.jpg'),
+            asset('storage/images/hero/engineering-2.jpg'),
+            asset('storage/images/hero/engineering-3.jpg'),
         ];
         $firstHero = $heroImages[0] ?? '';
     @endphp
@@ -147,9 +95,7 @@
 
         <div class="relative z-10 mx-auto grid max-w-7xl gap-12 px-4 py-20 lg:grid-cols-5 lg:items-center lg:px-8 lg:py-28">
             <div class="lg:col-span-3">
-                <span class="inline-block rounded bg-white/10 px-3 py-1 font-mono text-xs uppercase tracking-[0.2em] text-cyan-300 backdrop-blur">
-                    {{ __('home.eyebrow') }}
-                </span>
+                
                 <h1 class="mt-5 font-sans text-4xl font-semibold leading-[1.1] text-white lg:text-6xl">
                     {{ __('home.hero_title') }}
                 </h1>
@@ -227,21 +173,21 @@
                         <div>
                             @if($service->image)
                                 <div class="mb-5 overflow-hidden rounded bg-slate-100">
-                                    <img src="{{ Storage::url($service->image) }}" alt="{{ $service->title }}" loading="lazy" class="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                    <img src="{{ asset('storage/' . $service->image) }}" alt="{{ $service->title }}" loading="lazy" class="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-105">
                                 </div>
-                            @endif {{-- /if service->image --}}
+                            @endif
                             <h3 class="font-sans text-xl font-semibold text-slate-900 group-hover:text-sky-700 transition-colors">{{ $service->title }}</h3>
                             <p class="mt-3 text-sm leading-relaxed text-slate-600">{{ $service->summary }}</p>
                         </div>
                         <div class="mt-6 flex items-center gap-2 font-mono text-xs uppercase tracking-wide text-sky-700 group-hover:text-orange-600 transition-colors">
-                            <span>{{ __('home.learn_more') }}</span>
+                            <span>{{ __('learn more') }}</span>
                             <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                         </div>
                     </a>
                 @endforeach
             </div>
         </section>
-    @endif {{-- /if services --}}
+    @endif
 
     {{-- FEATURED PROJECTS --}}
     @if(isset($featuredProjects) && $featuredProjects->count() > 0)
@@ -266,7 +212,7 @@
                                         SHEET {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
                                     </span>
                                 </div>
-                            @endif {{-- /if cover_image --}}
+                            @endif
                             <div class="p-6">
                                 <span class="font-mono text-xs uppercase tracking-widest text-orange-500">{{ $project->category }}</span>
                                 <h3 class="mt-2 font-sans text-lg font-semibold text-white group-hover:text-orange-500 transition-colors">{{ $project->title }}</h3>
@@ -285,7 +231,7 @@
                 </div>
             </div>
         </section>
-    @endif {{-- /if featuredProjects --}}
+    @endif
 
     {{-- TESTIMONIALS --}}
     @if(isset($testimonials) && $testimonials->count() > 0)
@@ -323,21 +269,10 @@
                             </button>
                         @endforeach
                     </div>
-                @endif {{-- /if count > 1 --}}
+                @endif
             </div>
         </section>
-    @endif {{-- /if testimonials --}}
-
-    {{-- DARK MODE TOGGLE --}}
-    <button class="dark-toggle"
-            x-data="darkMode()"
-            x-init="init()"
-            @click="toggle()"
-            :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
-            title="Toggle dark mode">
-        <template x-if="isDark"><span>☀️ Light</span></template>
-        <template x-if="!isDark"><span>🌙 Dark</span></template>
-    </button>
+    @endif
 
     {{-- ALPINE SCRIPTS --}}
     <script>
@@ -420,30 +355,12 @@
                 prev() { this.active = (this.active - 1 + this.total) % this.total; }
             }));
 
-            Alpine.data('darkMode', () => ({
-                isDark: false,
-                init() {
-                    const stored = localStorage.getItem('darkMode');
-                    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                    this.isDark = stored !== null ? stored === 'true' : prefersDark;
-                    this.apply();
-                },
-                toggle() {
-                    this.isDark = !this.isDark;
-                    localStorage.setItem('darkMode', this.isDark);
-                    this.apply();
-                },
-                apply() {
-                    document.documentElement.classList.toggle('dark', this.isDark);
-                }
-            }));
-
         });
     </script>
 
     {{-- Preload first hero image --}}
     @if(!empty($firstHero))
         <link rel="preload" as="image" href="{{ $firstHero }}" fetchpriority="high">
-    @endif {{-- /if firstHero --}}
+    @endif
 
 </x-app-layout>

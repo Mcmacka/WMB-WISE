@@ -9,38 +9,19 @@ use App\Models\TeamMember;
 use App\Models\GalleryItem;
 use App\Models\Testimonial;
 use App\Http\Controllers\Public\HomeController;
+use App\Http\Controllers\Public\ProjectController;
+use App\Http\Controllers\Public\ServiceController;
+use App\Http\Controllers\Admin\SettingController;
 
 // Homepage inayotumia HomeController yako ya mwanzo
 Route::get('/', HomeController::class)->name('home');
 
 // Route za Umma (Public Routes)
+Route::get('/services', [ServiceController::class, 'index'])->name('services.index');
+Route::get('/services/{service}', [ServiceController::class, 'show'])->name('services.show');
 
-
-// Route za Umma (Public Routes)
-Route::get('/services', fn() => view('public.services.index'))->name('services.index');
-Route::get('/services/{service}', function (Service $service) {
-    return view('public.services.show', compact('service'));
-})->name('services.show');
-
-// Route za Umma (Public Routes)
-Route::get('/projects', function (Request $request) {
-    $query = Project::latest();
-
-    if ($request->has('category') && $request->category != '') {
-        $query->where('category', $request->category);
-    }
-
-    $projects = $query->paginate(9);
-    $categories = Project::whereNotNull('category')->distinct()->pluck('category');
-
-    return view('public.projects.index', compact('projects', 'categories'));
-})->name('projects.index');
-
-Route::get('/projects/{project}', function (Project $project) {
-    return view('public.projects.show', compact('project'));
-})->name('projects.show');
-
-Route::get('/services', fn() => view('public.services.index'))->name('services.index');
+Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
+Route::get('/projects/{project}', [ProjectController::class, 'show'])->name('projects.show');
 
 // Public Contact Routes (Imewekwa mantiki ya kuhifadhi kwenye database)
 Route::get('/contact', fn() => view('public.contact'))->name('contact.create');
@@ -120,8 +101,11 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/admin/projects', function (Request $request) {
         $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'description' => 'nullable|string',
+            'title' => 'required|array',
+            'title.en' => 'required|string|max:255',
+            'title.*' => 'nullable|string|max:255',
+            'description' => 'nullable|array',
+            'description.*' => 'nullable|string',
             'client' => 'nullable|string|max:255',
             'location' => 'nullable|string|max:255',
             'category' => 'nullable|string|max:255',
@@ -129,12 +113,18 @@ Route::middleware('auth')->group(function () {
             'completed_at' => 'nullable|date',
             'status' => 'required|string',
             'cover_image' => 'nullable|image|max:2048',
+            'cover' => 'nullable|image|max:2048',
         ]);
 
-        $validated['slug'] = \Illuminate\Support\Str::slug($request->title);
+        $primaryTitle = $request->input('title.en')
+            ?? $request->input('title.' . config('translatable.fallback_locale', 'en'))
+            ?? (is_array($validated['title'] ?? null) ? reset($validated['title']) : null);
 
-        if ($request->hasFile('cover_image')) {
-            $validated['cover_image'] = $request->file('cover_image')->store('projects', 'public');
+        $validated['slug'] = $primaryTitle ? \Illuminate\Support\Str::slug((string) $primaryTitle) : \Illuminate\Support\Str::slug('project');
+
+        $coverFile = $request->file('cover_image') ?: $request->file('cover');
+        if ($coverFile) {
+            $validated['cover_image'] = $coverFile->store('projects', 'public');
         }
 
         $validated['is_featured'] = $request->has('is_featured');
@@ -149,8 +139,11 @@ Route::middleware('auth')->group(function () {
 
     Route::put('/admin/projects/{project}', function (Request $request, Project $project) {
         $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'description' => 'nullable|string',
+            'title' => 'required|array',
+            'title.en' => 'required|string|max:255',
+            'title.*' => 'nullable|string|max:255',
+            'description' => 'nullable|array',
+            'description.*' => 'nullable|string',
             'client' => 'nullable|string|max:255',
             'location' => 'nullable|string|max:255',
             'category' => 'nullable|string|max:255',
@@ -158,10 +151,22 @@ Route::middleware('auth')->group(function () {
             'completed_at' => 'nullable|date',
             'status' => 'required|string',
             'cover_image' => 'nullable|image|max:2048',
+            'cover' => 'nullable|image|max:2048',
         ]);
 
-        if ($request->hasFile('cover_image')) {
-            $validated['cover_image'] = $request->file('cover_image')->store('projects', 'public');
+        $primaryTitle = $request->input('title.en')
+            ?? $request->input('title.' . config('translatable.fallback_locale', 'en'))
+            ?? (is_array($validated['title'] ?? null) ? reset($validated['title']) : null);
+
+        if ($primaryTitle) {
+            $validated['slug'] = \Illuminate\Support\Str::slug((string) $primaryTitle);
+        }
+
+        $coverFile = $request->file('cover_image') ?: $request->file('cover');
+        if ($coverFile) {
+            $validated['cover_image'] = $coverFile->store('projects', 'public');
+        } else {
+            unset($validated['cover_image']);
         }
 
         $validated['is_featured'] = $request->has('is_featured');
@@ -445,14 +450,9 @@ Route::middleware('auth')->group(function () {
     })->name('admin.gallery.destroy');
 
     // Settings Management
-    Route::get('/admin/settings', function () {
-        $settings = [];
-        return view('admin.settings.edit', compact('settings'));
-    })->name('admin.settings.edit');
+    Route::get('/admin/settings', [SettingController::class, 'edit'])->name('admin.settings.edit');
 
-    Route::put('/admin/settings', function (Request $request) {
-        return redirect()->route('admin.settings.edit')->with('success', 'Settings updated successfully!');
-    })->name('admin.settings.update');
+    Route::put('/admin/settings', [SettingController::class, 'update'])->name('admin.settings.update');
 });
 
 require __DIR__.'/auth.php';

@@ -62,7 +62,7 @@
 
         <div>
             <label class="text-sm font-medium">Cover Image</label>
-            <input type="file" name="cover" accept="image/*" class="mt-1 w-full">
+            <input type="file" name="cover_image" accept="image/*" class="mt-1 w-full">
         </div>
 
         <div>

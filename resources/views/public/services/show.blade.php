@@ -1,7 +1,7 @@
 <x-app-layout>
     <section class="mx-auto max-w-4xl px-4 py-16 lg:px-8">
         @if($service->image)
-            <img src="{{ Storage::url($service->image) }}" alt="{{ $service->title }}" class="h-72 w-full rounded-2xl object-cover">
+            <img src="{{ asset('storage/' . $service->image) }}" alt="{{ $service->title }}" class="h-72 w-full rounded-2xl object-cover">
         @endif
         <h1 class="mt-8 text-3xl font-bold">{{ $service->title }}</h1>
         <p class="mt-4 leading-relaxed text-slate-600">{{ $service->description }}</p>

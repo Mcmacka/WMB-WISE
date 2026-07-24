@@ -1,7 +1,7 @@
 <x-app-layout>
     <section class="mx-auto max-w-6xl px-4 py-16 lg:px-8">
         @if($project->cover_image)
-            <img src="{{ Storage::url($project->cover_image) }}" alt="{{ $project->title }}" class="h-80 w-full rounded-2xl object-cover">
+            <img src="{{ asset('storage/' . $project->cover_image) }}" alt="{{ $project->title }}" class="h-80 w-full rounded-2xl object-cover">
         @endif
 
         <div class="mt-8 grid gap-10 lg:grid-cols-3">
@@ -13,14 +13,14 @@
                 @if($project->images->isNotEmpty())
                     <div class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3" x-data="{ lightbox: null }">
                         @foreach ($project->images as $image)
-                            <button @click="lightbox = '{{ Storage::url($image->path) }}'" class="block">
-                                <img src="{{ Storage::url($image->path) }}" alt="" loading="lazy" class="h-32 w-full rounded-lg object-cover">
+                            <button @click="lightbox = '{{ asset('storage/' . $image->path) }}'" class="block">
+                                <img src="{{ asset('storage/' . $image->path) }}" alt="" loading="lazy" class="h-32 w-full rounded-lg object-cover">
                             </button>
                         @endforeach
 
                         <div x-show="lightbox" x-cloak @click="lightbox = null"
                              class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-                            <img :src="lightbox" class="max-h-[90vh] max-w-full rounded-lg">
+                            <img :src="asset('storage/' . lightbox)" class="max-h-[90vh] max-w-full rounded-lg">
                         </div>
                     </div>
                 @endif

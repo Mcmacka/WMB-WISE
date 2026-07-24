@@ -6,15 +6,21 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Intervention\Image\ImageManager;
-use Intervention\Image\Drivers\Gd\Driver;
 
 class ImageOptimizationService
 {
-    protected ImageManager $manager;
+    protected ?ImageManager $manager = null;
+    protected bool $canOptimize = false;
 
     public function __construct()
     {
-        $this->manager = new ImageManager(new Driver());
+        if (extension_loaded('gd')) {
+            $this->manager = new ImageManager(['driver' => 'gd']);
+            $this->canOptimize = true;
+        } elseif (extension_loaded('imagick')) {
+            $this->manager = new ImageManager(['driver' => 'imagick']);
+            $this->canOptimize = true;
+        }
     }
 
     /**
@@ -23,18 +29,25 @@ class ImageOptimizationService
      */
     public function store(UploadedFile $file, string $directory, int $maxWidth = 1600, int $quality = 80): string
     {
-        $filename = Str::uuid() . '.' . 'webp';
+        $extension = strtolower($file->getClientOriginalExtension() ?: 'jpg');
+        $filename = Str::uuid() . '.' . ($this->canOptimize ? 'webp' : $extension);
         $path = trim($directory, '/') . '/' . $filename;
 
-        $image = $this->manager->read($file->getRealPath());
+        if ($this->canOptimize && $this->manager) {
+            $image = $this->manager->make($file->getRealPath());
 
-        if ($image->width() > $maxWidth) {
-            $image->scaleDown(width: $maxWidth);
+            if ($image->width() > $maxWidth) {
+                $image->resize($maxWidth, null, function ($constraint) {
+                    $constraint->aspectRatio();
+                    $constraint->upsize();
+                });
+            }
+
+            $encoded = $image->encode('webp', $quality);
+            Storage::disk('public')->put($path, (string) $encoded);
+        } else {
+            Storage::disk('public')->putFileAs($directory, $file, $filename);
         }
-
-        $encoded = $image->toWebp($quality);
-
-        Storage::disk('public')->put($path, (string) $encoded);
 
         return $path;
     }

@@ -6,7 +6,7 @@
             @foreach ($services as $service)
                 <a href="{{ route('services.show', $service) }}" class="block rounded-xl border border-slate-100 p-6 shadow-sm hover:shadow-md transition">
                     @if($service->image)
-                        <img src="{{ Storage::url($service->image) }}" alt="{{ $service->title }}" loading="lazy" class="mb-4 h-40 w-full rounded-lg object-cover">
+                       <img src="{{ asset('storage/' . $service->image) }}" alt="{{ $service->title }}" loading="lazy" class="mb-4 h-40 w-full rounded-lg object-cover">
                     @endif
                     <h3 class="text-lg font-semibold">{{ $service->title }}</h3>
                     <p class="mt-2 text-sm text-slate-500">{{ $service->summary }}</p>
