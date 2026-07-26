@@ -30,7 +30,7 @@
         @endforeach
 
         @if($member->photo)
-            <img src="{{ Storage::url($member->photo) }}" class="h-24 w-24 rounded-full object-cover">
+            <img src="{{ asset('storage/' . $member->photo) }}" class="h-24 w-24 rounded-full object-cover">
         @endif
         <div>
             <label class="text-sm font-medium">Replace Photo</label>

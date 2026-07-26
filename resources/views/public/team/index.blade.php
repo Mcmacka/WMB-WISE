@@ -6,7 +6,7 @@
             @foreach ($members as $member)
                 <div class="text-center">
                     @if($member->photo)
-                        <img src="{{ Storage::url($member->photo) }}" alt="{{ $member->name }}" loading="lazy" class="mx-auto h-40 w-40 rounded-full object-cover">
+                        <img src="{{ asset('storage/' . $member->photo) }}" alt="{{ $member->name }}" loading="lazy" class="mx-auto h-40 w-40 rounded-full object-cover">
                     @endif
                     <h3 class="mt-4 font-semibold">{{ $member->name }}</h3>
                     <p class="text-sm text-slate-500">{{ $member->role }}</p>

@@ -5,12 +5,15 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use App\Models\Project;
 use App\Models\Service;
+use App\Models\Tool;
 use App\Models\TeamMember;
 use App\Models\GalleryItem;
 use App\Models\Testimonial;
+use App\Http\Controllers\Public\AboutController;
 use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Public\ProjectController;
 use App\Http\Controllers\Public\ServiceController;
+use App\Http\Controllers\Public\TeamController;
 use App\Http\Controllers\Admin\SettingController;
 
 // Homepage inayotumia HomeController yako ya mwanzo
@@ -22,6 +25,14 @@ Route::get('/services/{service}', [ServiceController::class, 'show'])->name('ser
 
 Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
 Route::get('/projects/{project}', [ProjectController::class, 'show'])->name('projects.show');
+
+Route::get('/about', AboutController::class)->name('about');
+Route::get('/team', TeamController::class)->name('team');
+Route::get('/tools', function () {
+    $tools = Tool::active()->ordered()->get();
+    return view('public.tools.index', compact('tools'));
+})->name('tools.index');
+Route::view('/careers', 'public.careers.index')->name('careers.index');
 
 // Public Contact Routes (Imewekwa mantiki ya kuhifadhi kwenye database)
 Route::get('/contact', fn() => view('public.contact'))->name('contact.create');
@@ -451,8 +462,71 @@ Route::middleware('auth')->group(function () {
 
     // Settings Management
     Route::get('/admin/settings', [SettingController::class, 'edit'])->name('admin.settings.edit');
-
     Route::put('/admin/settings', [SettingController::class, 'update'])->name('admin.settings.update');
+
+    // Content Pages Management
+    Route::get('/admin/about', [SettingController::class, 'editAbout'])->name('admin.about.edit');
+    Route::put('/admin/about', [SettingController::class, 'updateAbout'])->name('admin.about.update');
+
+    Route::get('/admin/careers', [SettingController::class, 'editCareers'])->name('admin.careers.edit');
+    Route::put('/admin/careers', [SettingController::class, 'updateCareers'])->name('admin.careers.update');
+
+    Route::get('/admin/tools', function () {
+        $tools = Tool::latest()->paginate(10);
+        return view('admin.tools.index', compact('tools'));
+    })->name('admin.tools.index');
+    Route::get('/admin/tools/create', fn() => view('admin.tools.create'))->name('admin.tools.create');
+
+    Route::post('/admin/tools', function (Request $request) {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'image' => 'nullable|image|max:2048',
+            'order' => 'nullable|integer',
+        ]);
+
+        if ($request->hasFile('image')) {
+            $validated['image'] = $request->file('image')->store('tools', 'public');
+        }
+
+        $validated['is_active'] = $request->has('is_active');
+        $validated['order'] = $validated['order'] ?? 0;
+
+        Tool::create($validated);
+
+        return redirect()->route('admin.tools.index')->with('success', 'Tool added successfully!');
+    })->name('admin.tools.store');
+
+    Route::get('/admin/tools/{tool}/edit', function (Tool $tool) {
+        return view('admin.tools.edit', compact('tool'));
+    })->name('admin.tools.edit');
+
+    Route::put('/admin/tools/{tool}', function (Request $request, Tool $tool) {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'image' => 'nullable|image|max:2048',
+            'order' => 'nullable|integer',
+        ]);
+
+        if ($request->hasFile('image')) {
+            $validated['image'] = $request->file('image')->store('tools', 'public');
+        } else {
+            unset($validated['image']);
+        }
+
+        $validated['is_active'] = $request->has('is_active');
+        $validated['order'] = $validated['order'] ?? 0;
+
+        $tool->update($validated);
+
+        return redirect()->route('admin.tools.index')->with('success', 'Tool updated successfully!');
+    })->name('admin.tools.update');
+
+    Route::delete('/admin/tools/{tool}', function (Tool $tool) {
+        $tool->delete();
+        return redirect()->route('admin.tools.index')->with('success', 'Tool deleted successfully!');
+    })->name('admin.tools.destroy');
 });
 
 require __DIR__.'/auth.php';

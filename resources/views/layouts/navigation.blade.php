@@ -15,6 +15,18 @@
                     <x-nav-link :href="route('home')" :active="request()->routeIs('home')">
                         Home
                     </x-nav-link>
+                    <x-nav-link :href="route('about')" :active="request()->routeIs('about')">
+                        About Us
+                    </x-nav-link>
+                    <x-nav-link :href="route('team')" :active="request()->routeIs('team')">
+                        Our Team
+                    </x-nav-link>
+                    <x-nav-link :href="route('tools.index')" :active="request()->routeIs('tools.index')">
+                        Our Tools
+                    </x-nav-link>
+                    <x-nav-link :href="route('careers.index')" :active="request()->routeIs('careers.index')">
+                        Careers
+                    </x-nav-link>
                     <x-nav-link :href="route('home') . '#services'" :active="false">
                         Our Services
                     </x-nav-link>
@@ -85,13 +97,22 @@
             <x-responsive-nav-link :href="route('home')" :active="request()->routeIs('home')">
                 Home
             </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('home') . '#services'">
-                Our Services
+            <x-responsive-nav-link :href="route('about')" :active="request()->routeIs('about')">
+                About Us
             </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('home') . '#featured-projects'">
+            <x-responsive-nav-link :href="route('team')" :active="request()->routeIs('team')">
+                Our Team
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('tools.index')" :active="request()->routeIs('tools.index')">
+                Our Tools
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('careers.index')" :active="request()->routeIs('careers.index')">
+                Careers
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('home') . '#featured-projects'" :active="false">
                 Featured Projects
             </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('home') . '#testimonials'">
+            <x-responsive-nav-link :href="route('home') . '#testimonials'" :active="false">
                 Testimonials
             </x-responsive-nav-link>
         </div>

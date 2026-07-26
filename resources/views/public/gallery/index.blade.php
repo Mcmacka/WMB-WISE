@@ -9,8 +9,8 @@
                 @endif
                 <div class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
                     @foreach ($group as $item)
-                        <button @click="lightbox = '{{ Storage::url($item->image) }}'" class="block overflow-hidden rounded-lg">
-                            <img src="{{ Storage::url($item->image) }}" alt="{{ $item->title }}" loading="lazy" class="h-40 w-full object-cover hover:scale-105 transition">
+                        <button @click="lightbox = '{{ asset('storage/' . $item->image) }}'" class="block overflow-hidden rounded-lg">
+                            <img src="{{ asset('storage/' . $item->image) }}" alt="{{ $item->title }}" loading="lazy" class="h-40 w-full object-cover hover:scale-105 transition">
                         </button>
                     @endforeach
                 </div>

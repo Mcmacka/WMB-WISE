@@ -41,7 +41,7 @@
         </div>
 
         @if($service->image)
-            <img src="{{ Storage::url($service->image) }}" class="h-32 w-48 rounded-lg object-cover">
+            <img src="{{ asset('storage/' . $service->image) }}" class="h-32 w-48 rounded-lg object-cover">
         @endif
         <div>
             <label class="text-sm font-medium">Replace Image</label>

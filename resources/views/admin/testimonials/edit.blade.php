@@ -29,7 +29,7 @@
         @endforeach
 
         @if($testimonial->client_photo)
-            <img src="{{ Storage::url($testimonial->client_photo) }}" class="h-20 w-20 rounded-full object-cover">
+            <img src="{{ asset('storage/' . $testimonial->client_photo) }}" class="h-20 w-20 rounded-full object-cover">
         @endif
         <div>
             <label class="text-sm font-medium">Replace Photo</label>

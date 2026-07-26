@@ -87,11 +87,22 @@
                     <div>
                         <h3 class="font-display text-lg font-semibold text-white flex items-center gap-2">
                             <span class="h-2.5 w-2.5 bg-orange-500 inline-block"></span>
-                            {{ config('app.name') }}
+                            {{ $siteSettings['company_name'] ?? config('app.name') }}
                         </h3>
                         <p class="mt-4 text-sm leading-relaxed text-slate-400">
-                            Providing world-class civil, structural, and industrial engineering drafting, design, and project management solutions across Tanzania and East Africa.
+                            {{ $siteSettings['company_description'] ?? 'Providing world-class civil, structural, and industrial engineering drafting, design, and project management solutions across Tanzania and East Africa.' }}
                         </p>
+                        <div class="mt-5 flex flex-wrap gap-3 text-sm">
+                            @if(!empty($siteSettings['facebook_url']))
+                                <a href="{{ $siteSettings['facebook_url'] }}" target="_blank" rel="noopener" class="text-blue-400 hover:text-white">Facebook</a>
+                            @endif
+                            @if(!empty($siteSettings['twitter_url']))
+                                <a href="{{ $siteSettings['twitter_url'] }}" target="_blank" rel="noopener" class="text-blue-400 hover:text-white">Twitter</a>
+                            @endif
+                            @if(!empty($siteSettings['linkedin_url']))
+                                <a href="{{ $siteSettings['linkedin_url'] }}" target="_blank" rel="noopener" class="text-blue-400 hover:text-white">LinkedIn</a>
+                            @endif
+                        </div>
                     </div>
 
                     <!-- Quick Links -->
@@ -109,11 +120,16 @@
                     <div>
                         <h4 class="font-mono text-xs uppercase tracking-[0.2em] text-white">Headquarters</h4>
                         <p class="mt-4 text-sm text-slate-400 leading-relaxed font-mono">
-                            Dar es Salaam, Tanzania<br>
-                            P.O. Box 0000<br>
-                            Email: info@company.co.tz<br>
-                            Phone: +255 000 000 000
+                            {{ $siteSettings['company_address'] ?? 'Dar es Salaam, Tanzania' }}<br>
+                            {{ $siteSettings['company_po_box'] ?? 'P.O. Box 0000' }}<br>
+                            Email: <a href="mailto:{{ $siteSettings['contact_email'] ?? 'info@company.co.tz' }}" class="text-blue-400 hover:text-white">{{ $siteSettings['contact_email'] ?? 'info@company.co.tz' }}</a><br>
+                            Phone: <a href="tel:{{ $siteSettings['contact_phone'] ?? '+255 000 000 000' }}" class="text-blue-400 hover:text-white">{{ $siteSettings['contact_phone'] ?? '+255 000 000 000' }}</a>
                         </p>
+                        @if(!empty($siteSettings['whatsapp_number']))
+                            <p class="mt-3 text-sm text-slate-400 font-mono">
+                                WhatsApp: <a href="https://wa.me/{{ preg_replace('/\D+/', '', $siteSettings['whatsapp_number']) }}" class="text-blue-400 hover:text-white">{{ $siteSettings['whatsapp_number'] }}</a>
+                            </p>
+                        @endif
                     </div>
 
                     <!-- Engineering Stamp / Technical Note -->

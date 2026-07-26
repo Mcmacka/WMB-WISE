@@ -59,7 +59,7 @@
         </div>
 
         @if($project->cover_image)
-            <img src="{{ Storage::url($project->cover_image) }}" class="h-32 w-48 rounded-lg object-cover">
+            <img src="{{ asset('storage/' . $project->cover_image) }}" class="h-32 w-48 rounded-lg object-cover">
         @endif
         <div>
             <label class="text-sm font-medium">Replace Cover Image</label>

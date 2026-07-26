@@ -5,8 +5,29 @@
         @csrf @method('PUT')
 
         <div>
+            <label class="text-sm font-medium">Company Name</label>
+            <input type="text" name="company_name" value="{{ $settings['company_name'] ?? config('app.name') }}" class="mt-1 w-full rounded-lg border-slate-300">
+        </div>
+
+        <div>
+            <label class="text-sm font-medium">Company Description</label>
+            <textarea name="company_description" rows="3" class="mt-1 w-full rounded-lg border-slate-300">{{ $settings['company_description'] ?? '' }}</textarea>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+                <label class="text-sm font-medium">Address</label>
+                <input type="text" name="company_address" value="{{ $settings['company_address'] ?? 'Dar es Salaam, Tanzania' }}" class="mt-1 w-full rounded-lg border-slate-300">
+            </div>
+            <div>
+                <label class="text-sm font-medium">PO Box</label>
+                <input type="text" name="company_po_box" value="{{ $settings['company_po_box'] ?? 'P.O. Box 0000' }}" class="mt-1 w-full rounded-lg border-slate-300">
+            </div>
+        </div>
+
+        <div>
             @if($logo = $settings['site_logo'] ?? null)
-                <img src="{{ Storage::url($logo) }}" class="h-12 w-auto mb-2">
+                <img src="{{ asset('storage/' . $logo) }}" class="h-12 w-auto mb-2">
             @endif
             <label class="text-sm font-medium">Site Logo</label>
             <input type="file" name="logo" accept="image/*" class="mt-1 w-full">

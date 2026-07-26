@@ -3,7 +3,7 @@
 
     <form method="POST" action="{{ route('admin.gallery.update', $item) }}" enctype="multipart/form-data" class="mt-6 max-w-lg space-y-5">
         @csrf @method('PUT')
-        <img src="{{ Storage::url($item->image) }}" class="h-32 w-48 rounded-lg object-cover">
+        <img src="{{ asset('storage/' . $item->image) }}" class="h-32 w-48 rounded-lg object-cover">
         <div>
             <label class="text-sm font-medium">Replace Image</label>
             <input type="file" name="image" accept="image/*" class="mt-1 w-full">
